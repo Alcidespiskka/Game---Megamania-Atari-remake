@@ -1,0 +1,456 @@
+/* style.css - Megamania Remake Retro-Arcade Design System */
+
+:root {
+    --color-bg-dark: #0a0a0e;
+    --color-neon-pink: #ff0055;
+    --color-neon-cyan: #00f0ff;
+    --color-atari-orange: #ff7700;
+    --color-retro-green: #39ff14;
+    --color-yellow-neon: #fff000;
+    --color-glass-bg: rgba(20, 20, 30, 0.6);
+    --color-glass-border: rgba(255, 255, 255, 0.1);
+    
+    --font-retro: 'Press Start 2P', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: #ffffff;
+    font-family: var(--font-retro);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background com visual retro futurista sutil */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(20, 10, 40, 0.7) 0%, rgba(5, 5, 10, 1) 100%),
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: cover, 100% 4px;
+    z-index: -2;
+}
+
+/* Grelha perspectiva 3D clássica (Estilo Synthwave) no fundo */
+body::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center bottom;
+    transform: perspective(100px) rotateX(60deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    z-index: -1;
+}
+
+/* Container do Gabinete do Arcade */
+.arcade-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 10px;
+    z-index: 10;
+}
+
+.arcade-cabinet {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 75vh;
+    background: #151518;
+    border: 12px solid #25252b;
+    border-radius: 20px;
+    box-shadow: 
+        0 0 0 4px #000000,
+        0 20px 40px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(255, 0, 85, 0.15);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Bezel (Moldura interna do CRT) */
+.screen-bezel {
+    position: relative;
+    width: 96%;
+    height: 95%;
+    background-color: #050505;
+    border-radius: 30px;
+    box-shadow: 
+        inset 0 0 40px rgba(0, 0, 0, 0.9),
+        0 0 0 10px #1e1e24;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas do Jogo */
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-color: #000000;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Efeito CRT e Scanlines */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.3) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+    pointer-events: none;
+    z-index: 6;
+    /* Efeito de curvatura leve e brilho de tela vintage */
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.95);
+    animation: crt-glow 5s infinite alternate;
+}
+
+@keyframes crt-glow {
+    0% { opacity: 0.96; }
+    100% { opacity: 1; }
+}
+
+/* Overlays (Menu Inicial, Game Over, Pausa) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    animation: fade-in 0.4s ease-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Textos e Títulos */
+.game-title {
+    font-size: 2.8rem;
+    color: var(--color-neon-pink);
+    text-shadow: 
+        0 0 10px rgba(255, 0, 85, 0.8),
+        0 0 20px rgba(255, 0, 85, 0.4),
+        3px 3px 0 #000000;
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+    animation: title-pulse 2s infinite alternate;
+}
+
+.game-subtitle {
+    font-size: 1.4rem;
+    color: var(--color-neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+    letter-spacing: 8px;
+    margin-bottom: 40px;
+}
+
+.blink-text {
+    font-size: 0.75rem;
+    color: var(--color-atari-orange);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    animation: blink 0.8s steps(2, start) infinite;
+}
+
+.game-over-title {
+    font-size: 3rem;
+    color: var(--color-neon-pink);
+    text-shadow: 0 0 15px rgba(255, 0, 85, 0.8);
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+}
+
+.pause-title {
+    font-size: 2.5rem;
+    color: var(--color-yellow-neon);
+    text-shadow: 0 0 15px rgba(255, 240, 0, 0.8);
+    margin-bottom: 30px;
+    letter-spacing: 6px;
+}
+
+.score-summary {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    color: var(--color-neon-cyan);
+}
+
+.score-summary span {
+    color: #ffffff;
+}
+
+/* Botões do Menu */
+.arcade-btn {
+    font-family: var(--font-retro);
+    font-size: 0.95rem;
+    background-color: transparent;
+    color: #ffffff;
+    border: 3px solid var(--color-neon-cyan);
+    padding: 15px 30px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 0 10px rgba(0, 240, 255, 0.3),
+        inset 0 0 10px rgba(0, 240, 255, 0.2);
+    transition: all 0.2s ease;
+    margin-bottom: 40px;
+}
+
+.arcade-btn:hover, .arcade-btn:active {
+    background-color: var(--color-neon-cyan);
+    color: #000000;
+    box-shadow: 
+        0 0 20px var(--color-neon-cyan),
+        inset 0 0 5px rgba(255, 255, 255, 1);
+    text-shadow: none;
+    transform: scale(1.05);
+}
+
+.instructions {
+    border-top: 2px solid var(--color-glass-border);
+    padding-top: 20px;
+    font-size: 0.55rem;
+    line-height: 1.8;
+    color: #888899;
+}
+
+.instructions kbd {
+    background-color: #33333f;
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 3px;
+    border: 1px solid #555566;
+}
+
+/* Controles Mobile */
+.mobile-controls {
+    display: none; /* Escondido por padrão no desktop */
+    width: 100%;
+    margin-top: 15px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.dpad {
+    display: flex;
+    gap: 15px;
+}
+
+.ctrl-btn {
+    background: var(--color-glass-bg);
+    border: 2px solid var(--color-glass-border);
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: background 0.1s, transform 0.05s;
+}
+
+.ctrl-btn:active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.92);
+}
+
+.arrow-btn {
+    width: 70px;
+    height: 70px;
+}
+
+.arrow-btn svg {
+    width: 40px;
+    height: 40px;
+}
+
+.fire-btn {
+    width: 110px;
+    height: 70px;
+    font-family: var(--font-retro);
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-color: var(--color-neon-pink);
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+.fire-btn:active {
+    background: var(--color-neon-pink);
+    color: #ffffff;
+    box-shadow: 0 0 20px var(--color-neon-pink);
+}
+
+/* Rodapé */
+.arcade-footer {
+    margin-top: 15px;
+    font-size: 0.5rem;
+    color: #444455;
+    letter-spacing: 2px;
+}
+
+/* Animações */
+@keyframes blink {
+    to { opacity: 0; }
+}
+
+@keyframes title-pulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 
+            0 0 10px rgba(255, 0, 85, 0.8),
+            0 0 20px rgba(255, 0, 85, 0.4),
+            3px 3px 0 #000000;
+    }
+    100% {
+        transform: scale(1.03);
+        text-shadow: 
+            0 0 15px rgba(255, 0, 85, 1),
+            0 0 30px rgba(255, 0, 85, 0.6),
+            3px 3px 0 #000000;
+    }
+}
+
+/* Adaptações para telas menores (Responsividade e Mobile) */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+    body {
+        flex-direction: column;
+        padding: 5px;
+    }
+
+    .arcade-wrapper {
+        height: 100vh;
+        justify-content: center;
+        padding: 5px;
+    }
+
+    .arcade-cabinet {
+        border-width: 6px;
+        border-radius: 12px;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        max-height: 55vh; /* Reserva espaço para os controles virtuais */
+    }
+    
+    .screen-bezel {
+        border-radius: 10px;
+        width: 98%;
+        height: 98%;
+    }
+
+    .mobile-controls {
+        display: flex; /* Exibe os botões apenas em mobile */
+        margin-top: 10px;
+    }
+
+    .game-title {
+        font-size: 1.8rem;
+    }
+
+    .game-subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .arcade-btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+        margin-bottom: 20px;
+    }
+
+    .instructions {
+        display: none; /* Esconde as instruções de teclado no mobile */
+    }
+}
+
+/* Dispositivos super pequenos */
+@media (max-width: 380px) {
+    .arrow-btn {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .fire-btn {
+        width: 90px;
+        height: 60px;
+        font-size: 0.75rem;
+    }
+    
+    .arcade-cabinet {
+        max-height: 50vh;
+    }
+}

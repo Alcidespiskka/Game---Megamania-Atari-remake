@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Megamania Remake - Retro Arcade</title>
+    <!-- Carrega a fonte retro de pixel art -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Container principal com visual futurista / retro cyberpunk -->
+    <div class="arcade-wrapper">
+        <div class="arcade-cabinet">
+            <!-- Bezel/Moldura da tela CRT -->
+            <div class="screen-bezel">
+                <!-- Efeitos CRT na tela -->
+                <div class="crt-overlay"></div>
+                <div class="scanlines"></div>
+                
+                <!-- O Canvas de Jogo -->
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+                
+                <!-- Overlays de Interface -->
+                <!-- 1. Menu Inicial -->
+                <div id="startScreen" class="overlay">
+                    <h1 class="game-title">MEGAMANIA</h1>
+                    <h2 class="game-subtitle">REMAKE</h2>
+                    <p class="blink-text">TOQUE NA TELA OU APERTE ESPAÇO</p>
+                    <button id="startButton" class="arcade-btn">JOGAR</button>
+                    <div class="instructions">
+                        <p><strong>TECLADO:</strong> <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> Mover | <kbd>ESPAÇO</kbd> Atirar</p>
+                        <p><strong>MOBILE:</strong> Use os botões na tela</p>
+                    </div>
+                </div>
+
+                <!-- 2. Tela de Game Over -->
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h1 class="game-over-title">GAME OVER</h1>
+                    <p class="score-summary">PONTOS: <span id="finalScore">0</span></p>
+                    <p class="score-summary">FASE ALCANÇADA: <span id="finalLevel">1</span></p>
+                    <button id="restartButton" class="arcade-btn">JOGAR NOVAMENTE</button>
+                </div>
+
+                <!-- 3. Tela de Pausa -->
+                <div id="pauseScreen" class="overlay hidden">
+                    <h1 class="pause-title">PAUSA</h1>
+                    <p>TOQUE OU APERTE ESC PARA VOLTAR</p>
+                    <button id="resumeButton" class="arcade-btn">CONTINUAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles Virtuais para Mobile (exibidos apenas em telas touch) -->
+        <div id="mobileControls" class="mobile-controls">
+            <div class="dpad">
+                <button id="btnLeft" class="ctrl-btn arrow-btn">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+                </button>
+                <button id="btnRight" class="ctrl-btn arrow-btn">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>
+                </button>
+            </div>
+            <div class="action-buttons">
+                <button id="btnFire" class="ctrl-btn fire-btn">ATIRAR</button>
+            </div>
+        </div>
+
+        <!-- Rodapé com créditos / informações -->
+        <footer class="arcade-footer">
+            <p>MEGAMANIA ATARI CLONE — FEITO COM ♥</p>
+        </footer>
+    </div>
+
+    <!-- Arquivo de lógica principal do jogo -->
+    <script src="game.js"></script>
+</body>
+</html>
